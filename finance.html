@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vehicle Finance | AutoWorld</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="site-header"></div>
+    <main class="wrap page">
+        <p class="eyebrow">MAKE IT YOURS</p>
+        <h1>Finance, made clearer</h1>
+        <p class="muted">The project brief specifies finance up to 60% of the vehicle price. Use this sample calculator
+            to estimate a monthly installment.</p>
+        <div class="finance-layout">
+            <section class="info-card calculator"><label>Vehicle price (PKR)<input id="vehicle-price" type="number"
+                        min="1" value="6500000"></label><label>Annual interest rate (%)<input id="interest-rate"
+                        type="number" min="0" step="0.1" value="15"></label><label>Repayment duration<select
+                        id="duration">
+                        <option value="1">1 year</option>
+                        <option value="2">2 years</option>
+                        <option value="3" selected>3 years</option>
+                        <option value="4">4 years</option>
+                        <option value="5">5 years</option>
+                    </select></label><button class="btn" id="calculate">Calculate installment ↗</button>
+                <div id="finance-result" class="result" aria-live="polite">Your estimated finance breakdown will appear
+                    here.</div>
+            </section>
+            <aside class="finance-note">
+                <p class="eyebrow">PROJECT FINANCE RULE</p>
+                <h2>60% finance<br><em>40% down payment</em></h2>
+                <p>Maximum sample loan amount is calculated as 60% of the vehicle price. Final eligibility, rates and
+                    terms are determined by the finance provider.</p><a class="text-link"
+                    href="finance-schemes.html">Explore finance partners ↗</a>
+            </aside>
+        </div>
+    </main>
+    <div id="site-footer"></div>
+    <script src="js/components.js"></script>
+    <script src="js/finance.js"></script>
+</body>
+
+</html>

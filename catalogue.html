@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vehicle Catalogue | AutoWorld</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="site-header"></div>
+    <main class="wrap page">
+        <p class="eyebrow">THE AUTOWORLD COLLECTION</p>
+        <h1>Find your next vehicle</h1>
+        <p class="muted">Search by brand, model or price. Select a vehicle image to see its full details.</p>
+        <div class="filters"><input id="search-input" type="search" placeholder="Search brand or model…"><select
+                id="brand-filter">
+                <option value="">All manufacturers</option>
+            </select><select id="price-filter">
+                <option value="">Any price</option>
+                <option value="3000000">Up to PKR 3 million</option>
+                <option value="5000000">Up to PKR 5 million</option>
+                <option value="8000000">Up to PKR 8 million</option>
+                <option value="12000000">Up to PKR 12 million</option>
+            </select><select id="sort-filter">
+                <option value="featured">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+            </select></div>
+        <p id="result-count" class="muted"></p>
+        <div class="car-grid" id="catalogue-cars"></div>
+    </main>
+    <div id="site-footer"></div>
+    <script src="js/data.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/catalogue.js"></script>
+</body>
+
+</html>

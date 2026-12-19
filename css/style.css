@@ -1,0 +1,1103 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap');
+
+/* ==================== START: THEME VARIABLES & FONTS ==================== */
+:root {
+    --ink: #14191e;
+    --dark: #101820;
+    --gold: #b99a68;
+    --red: #a9272d;
+    --muted: #727b83;
+    --line: #e4e6e8;
+    --paper: #f5f5f3
+}
+
+/* ==================== END: THEME VARIABLES & FONTS ==================== */
+/* ==================== START: PRELOADER & LOADER ANIMATIONS ==================== */
+/* MAIN LOADER */
+
+#auto-loader {
+    position: fixed;
+    inset: 0;
+    background: #080a10;
+    color: white;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity .7s ease, visibility .7s ease;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#auto-loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* BRAND */
+
+.loader-brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.loader-brand h1 {
+    font-size: 38px;
+    font-weight: 900;
+    margin: 0;
+    font-style: italic;
+}
+
+.loader-brand h1 span {
+    color: #ff1e2d;
+}
+
+.loader-brand p {
+    letter-spacing: 5px;
+    font-size: 10px;
+    color: #aaa;
+}
+
+/* SPEEDOMETER */
+
+.speedometer {
+    position: relative;
+    margin: 20px 0;
+}
+
+.speed-ring {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 7px solid #292d38;
+    border-top-color: #ff1e2d;
+    border-right-color: #ff1e2d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: rotate 2s linear infinite;
+    box-shadow: 0 0 25px #ff1e2d33;
+}
+
+.car {
+    font-size: 75px;
+    animation: carMove 1s ease-in-out infinite alternate;
+}
+
+.race-flag {
+    position: absolute;
+    top: -20px;
+    right: 0;
+    font-size: 30px;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes carMove {
+    from {
+        transform: translateX(-5px);
+    }
+    to {
+        transform: translateX(5px);
+    }
+}
+
+/* PERCENTAGE */
+
+#load-percent {
+    font-size: 35px;
+    margin: 15px 0;
+    font-style: italic;
+}
+
+/* PROGRESS BAR */
+
+.progress-track {
+    width: 80%;
+    max-width: 550px;
+    height: 10px;
+    background: #292d38;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #555;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #ff1e2d;
+    box-shadow: 0 0 15px #ff1e2d;
+    border-radius: 20px;
+    transition: width .15s linear;
+}
+
+/* LOADING TEXT */
+
+.loading-text {
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.loading-text span {
+    color: #ff1e2d;
+}
+
+/* VEHICLES */
+
+.vehicle-types {
+    display: flex;
+    gap: 25px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+    justify-content: center;
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+.loader-footer {
+    position: absolute;
+    bottom: 20px;
+    color: #777;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .loader-brand h1 {
+        font-size: 30px;
+    }
+
+    .speed-ring {
+        width: 145px;
+        height: 145px;
+    }
+
+    .car {
+        font-size: 60px;
+    }
+
+    .vehicle-types {
+        gap: 15px;
+        font-size: 11px;
+    }
+
+    .loading-text {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+}
+/* spnner end */
+/* ==================== END: PRELOADER & LOADER ANIMATIONS ==================== */
+/* ==================== START: GLOBAL RESET & HEADER / NAVIGATION ==================== */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font: 15px/1.65 'DM Sans', Arial, sans-serif
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+.wrap {
+    width: min(1180px, 92%);
+    margin: auto
+}
+
+.utility {
+    background: #0b1117;
+    color: #d5d9dd;
+    font-size: 10px;
+    letter-spacing: .08em
+}
+
+.utility-inner {
+    display: flex;
+    gap: 25px;
+    padding: 8px 0
+}
+
+.utility-right {
+    margin-left: auto;
+    color: var(--gold)
+}
+
+.header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 10
+}
+
+.nav-wrap {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: .07em;
+    line-height: 1
+}
+
+.logo>span:last-child>span {
+    color: var(--red)
+}
+
+.logo-symbol {
+    font: italic 42px 'Playfair Display', serif;
+    color: var(--gold)
+}
+
+.logo small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: .22em;
+    color: #7a8288;
+    margin-top: 5px
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 18px
+}
+
+.nav a {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-weight: 700;
+    padding: 30px 0;
+    border-bottom: 2px solid transparent
+}
+
+.nav a:hover,
+.nav a.current {
+    color: var(--red);
+    border-color: var(--gold)
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 25px
+}
+
+/* ==================== END: GLOBAL RESET & HEADER / NAVIGATION ==================== */
+/* ==================== START: HOME PAGE / HERO / VEHICLE CARDS ==================== */
+.hero {
+    min-height: 490px;
+    background: linear-gradient(90deg, rgba(7, 13, 18, .86), rgba(7, 13, 18, .28)), url('images/Luxury\ BMW\ Showroom\ Spotlight.png') center/cover;
+    position: relative;
+    color: #fff;
+    display: flex;
+    align-items: center
+}
+
+.hero-inner {
+    padding: 65px 0
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: .22em;
+    font-weight: 700;
+    margin: 0 0 12px;
+    text-transform: uppercase
+}
+
+.hero h1,
+.page h1 {
+    font-size: clamp(40px, 6vw, 72px); /* clamp(Minimum, Preferred, Maximum) */
+    line-height: 1.05;
+    letter-spacing: -.04em;
+    margin: 0 0 18px
+}
+
+.hero h1 em,
+.page h1 em,
+.finance-note h2 em,
+.dark-promo h2 em {
+    font: italic 500 1em 'Playfair Display', serif;
+    color: var(--gold)
+}
+
+.hero-copy {
+    max-width: 470px;
+    color: #e0e4e7
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--dark);
+    color: #fff;
+    border: 1px solid var(--dark);
+    padding: 13px 19px;
+    font: 700 10px 'DM Sans';
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer
+}
+
+.btn:hover {
+    background: var(--red);
+    border-color: var(--red)
+}
+
+.btn-light {
+    background: #fff;
+    color: #14191e;
+    border-color: #fff;
+    margin-top: 16px
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: #aeb6bc
+}
+
+.hero-caption {
+    position: absolute;
+    right: 4%;
+    bottom: 24px;
+    font-size: 9px;
+    letter-spacing: .2em;
+    color: #d4d9dc
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.benefits article {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 20px;
+    border-right: 1px solid var(--line)
+}
+
+.benefits article:first-child {
+    padding-left: 0
+}
+
+.benefits article:last-child {
+    border: 0
+}
+
+.benefits article>span {
+    font-size: 25px;
+    color: var(--gold)
+}
+
+.benefits b,
+.benefits small {
+    display: block
+}
+
+.benefits b {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .05em
+}
+
+.benefits small {
+    font-size: 10px;
+    color: var(--muted)
+}
+
+.section {
+    padding: 65px 0
+}
+
+.section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 24px
+}
+
+.section-head h2,
+.dark-promo h2 {
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 0
+}
+
+.text-link {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    overflow: hidden;   
+}
+
+.car-card {
+    border: 1px solid var(--line);
+    background: #fff;
+    min-width: 0;
+    overflow: hidden;
+    transition: .2s;
+
+}
+
+.car-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px #00000012
+}
+
+.car-image {
+    display: block;
+    height: 165px;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+   
+    overflow: hidden;
+}
+
+.car-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s;
+       
+overflow: hidden;
+}
+
+.car-card:hover img {
+    transform: scale(1.04);
+}
+.car-card{
+      border-radius: 15px 15px 0 0;
+}
+
+.image-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #fff;
+    padding: 4px 8px;
+    font-size: 9px;
+       
+        overflow: hidden;
+}
+
+.car-card-content {
+    padding: 14px;
+    overflow: hidden;
+}
+
+.car-brand {
+    font-size: 9px;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+    overflow: hidden;
+}
+
+.car-card h3 {
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+.price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--red);
+    margin: 8px 0;
+    overflow: hidden;
+}
+
+.car-card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    font-size: 9px;
+    color: var(--muted);
+    overflow: hidden;
+}
+
+.car-card-foot a {
+    font-weight: 700;
+    color: var(--ink)
+}
+
+.dark-promo {
+    background: #101820;
+    color: #fff;
+    padding: 45px 0
+}
+
+.promo-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.dark-promo h2 {
+    font-size: 38px
+}
+/* hero section end */
+
+/* 
+footer */
+/* ==================== END: HOME PAGE / HERO / VEHICLE CARDS ==================== */
+/* ==================== START: FOOTER ==================== */
+.footer {
+    background: #0b1219;
+    color: #e6e9eb
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding: 45px 0
+}
+
+.footer-logo {
+    color: #fff
+}
+
+.footer-about {
+    max-width: 260px;
+    color: #aab2b9;
+    font-size: 11px
+}
+
+.footer h3 {
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 14px
+}
+
+.footer-grid a:not(.logo) {
+    display: block;
+    font-size: 11px;
+    color: #c3c9ce;
+    margin: 7px 0
+}
+
+.footer-grid p {
+    font-size: 11px;
+    color: #c3c9ce
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff20;
+    padding: 14px 0;
+    color: #9da7af;
+    font-size: 12px
+}
+/* footer end */
+/* ==================== END: FOOTER ==================== */
+/* ==================== START: SHARED PAGES / CATALOGUE / DETAILS / WARRANTY ==================== */
+.page {
+   padding: 55px 0 80px;   /* Top | Left-Right | Bottom */
+    min-height: 65vh
+}
+
+.page h1 {
+    font-size: clamp(34px, 4vw, 52px)  /* clamp(Minimum, Preferred, Maximum) */
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 25px 0 14px
+}
+
+.filters input,
+.filters select,
+input,
+select,
+textarea {
+    font: inherit;
+    border: 1px solid #d9dde0;
+    background: #fff;
+    padding: 11px 13px;
+    color: var(--ink);
+    min-width: 160px;
+    max-width: 100%
+}
+
+.filters input {
+    flex: 1 ;  /*  flex-grow: 1, flex-shrink: 1, aur flex-basis: 0% */
+}
+
+.page .car-grid {
+    grid-template-columns: repeat(3, 1fr);   /* 33.33% each */
+    margin-top: 18px;
+
+}
+
+.empty,
+.notice,
+.component-warning {
+    padding: 16px;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 12px
+}
+
+.info-grid,
+.dealer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 25px
+}
+
+.info-card {
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: #fff
+}
+
+.info-card h2 {
+    font-size: 21px;
+    margin: 5px 0 12px
+}
+
+.info-card h3 {
+    font-size: 16px
+}
+
+.info-card p {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.warranty-grid {
+    grid-template-columns: repeat(3, 1fr)
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin: 35px 0
+}
+
+.split img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover
+}
+
+.split p {
+    font-size: 13px;
+    color: var(--muted)
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 38px;
+    margin-top: 20px
+}
+
+.detail-photo {
+    width: 100%;
+    height: 410px;
+    object-fit: cover
+}
+
+.detail-price {
+    font-size: 22px
+}
+
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin: 20px 0
+}
+
+.spec-grid div {
+    background: var(--paper);
+    padding: 11px
+}
+
+.spec-grid small,
+.spec-grid b {
+    display: block
+}
+
+.spec-grid small {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .1em
+}
+
+.spec-grid b {
+    font-size: 12px
+}
+
+.feature-list {
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 18px
+}
+
+/* ==================== END: SHARED PAGES / CATALOGUE / DETAILS / WARRANTY ==================== */
+/* ==================== START: FINANCE CALCULATOR ==================== */
+.finance-layout {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 25px;
+    margin-top: 25px
+}
+
+.calculator {
+    display: grid;
+    gap: 14px
+}
+
+.calculator label,
+.contact-layout label {
+    display: grid;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700
+}
+
+.calculator input,
+.calculator select,
+.contact-layout input,
+.contact-layout textarea {
+    width: 100%
+}
+
+.result {
+    background: var(--paper);
+    padding: 15px;
+    font-size: 12px;
+    line-height: 1.8
+}
+
+.finance-note {
+    background: #101820;
+    color: #fff;
+    padding: 30px
+}
+
+.finance-note h2 {
+    font-size: 31px;
+    line-height: 1.2
+}
+
+.finance-note p {
+    font-size: 12px;
+    color: #c4cbd0
+}
+
+/* ==================== END: FINANCE CALCULATOR ==================== */
+/* ==================== START: VEHICLE COMPARISON TABLE ==================== */
+.compare-controls select {
+    flex: 1
+}
+
+.compare-title {
+    margin: 25px 0
+}
+
+.compare-title span {
+    color: var(--gold);
+    padding: 0 10px
+}
+
+.table-wrap {
+    overflow-x: auto
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px
+}
+
+.compare-table th {
+    background: #101820;
+    color: #fff
+}
+
+/* ==================== END: VEHICLE COMPARISON TABLE ==================== */
+/* ==================== START: CONTACT PAGE ==================== */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: 25px
+}
+
+.contact-layout form {
+    display: grid;
+    gap: 13px
+}
+
+.contact-layout h2 {
+    margin-top: 0
+}
+
+.notice {
+    margin-top: 24px;
+    border-left: 3px solid var(--gold)
+}
+
+/* ==================== END: CONTACT PAGE ==================== */
+/* ==================== START: RESPONSIVE BREAKPOINTS ==================== */
+@media(max-width:1000px) {
+    .nav {
+        gap: 10px
+    }
+
+    .nav a {
+        font-size: 9px
+    }
+
+    .car-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .benefits {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px
+    }
+
+    .benefits article:nth-child(2) {
+        border: 0
+    }
+
+    .warranty-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}
+
+@media(max-width:760px) {
+    .utility-right {
+        display: none
+    }
+
+    .utility-inner {
+        justify-content: space-between
+    }
+
+    .nav-wrap {
+        min-height: 70px
+    }
+
+    .nav-toggle {
+        display: block;
+        margin-left: auto
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 12px 4%;
+        box-shadow: 0 12px 20px #0002;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0
+    }
+
+    .nav.is-open {
+        display: flex
+    }
+
+    .nav a {
+        padding: 11px 0;
+        border: 0
+    }
+
+    .hero {
+        min-height: 420px
+    }
+
+    .benefits {
+        padding: 18px 0
+    }
+
+    .benefits article {
+        padding: 0 8px;
+        border: 0
+    }
+
+    .section {
+        padding: 42px 0
+    }
+
+    .section-head {
+        align-items: start;
+        gap: 15px
+    }
+
+    .section-head h2 {
+        font-size: 26px
+    }
+
+    .page {
+        padding: 38px 0 55px
+    }
+
+    .page .car-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .warranty-grid,
+    .info-grid,
+    .dealer-grid,
+    .split,
+    .detail-layout,
+    .finance-layout,
+    .contact-layout {
+        grid-template-columns: 1fr ; /* dono colum same width la */
+    }
+
+    .split img {
+        height: 240px
+    }
+
+    .detail-photo {
+        height: 260px
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px
+    }
+
+    .footer-grid>div:first-child {
+        grid-column: 1/-1
+    }
+
+    .promo-inner {
+        gap: 20px
+    }
+
+    .dark-promo h2 {
+        font-size: 29px
+    }
+}
+
+@media(max-width:460px) {
+
+    .car-grid,
+    .page .car-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px
+    }
+
+    .car-image {
+        height: 115px
+    }
+
+    .car-card-content {
+        padding: 10px
+    }
+
+    .car-card h3 {
+        font-size: 12px
+    }
+
+    .car-card-foot {
+        font-size: 8px
+    }
+
+    .filters>* {
+        width: 100%
+    }
+
+    .promo-inner {
+        align-items: flex-start;
+        flex-direction: column
+    }
+
+    .footer-grid {
+        gap: 15px
+    }
+
+    .benefits b {
+        font-size: 9px
+    }
+
+    .benefits small {
+        font-size: 9px
+    }
+}
+
+
+
+
+
+
+
+/* ==================== END: RESPONSIVE BREAKPOINTS ==================== */
+/* ==================== END: STYLE SHEET ==================== */
